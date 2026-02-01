@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question for Nada 💍</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.card {
+  background: white;
+  padding: 40px 30px 90px;
+  border-radius: 25px;
+  text-align: center;
+  width: 380px;
+  min-height: 280px;
+  position: relative;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 17px;
+  color: #555;
+  line-height: 1.5;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.25s ease;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  left: 60px;
+  bottom: 25px;
+}
+
+#no {
+  background: #ccc;
+  color: black;
+  right: 60px;
+  bottom: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Nada… 💍</h1>
+  <p>
+  I have a very serious question.<br><br>
+  Do you want to marry me?<br><br>
+  <span style="font-size: 14px; color: #888;">
+    (Before answering… the “No” button is a little dramatic 😌)
+  </span>
+</p>
+
+  <button id="yes" onclick="yesClick()">Yes ❤️</button>
+  <button id="no" onmouseover="escapeNo()">No 💔</button>
+</div>
+
+<script>
+let chaosLevel = 0;
+
+const messages = [
+  "Nice try 😌",
+  "Really?",
+  "That’s illegal",
+  "Absolutely not",
+  "Wrong universe",
+  "Be serious, Nada",
+  "You’re already mine"
+];
+
+function escapeNo() {
+  const noBtn = document.getElementById("no");
+  chaosLevel++;
+
+  const x = Math.random() * 260 - 130;
+  const y = Math.random() * 180 - 90;
+
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  noBtn.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+  if (chaosLevel > 4) {
+    noBtn.style.fontSize = "13px";
+  }
+}
+
+function yesClick() {
+  window.location.href = "yes.html";
+}
+</script>
+
+</body>
+</html>
